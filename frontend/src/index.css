@@ -1,0 +1,536 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens from site-templates.md ─────────────────────────────────── */
+:root {
+  /* Study Guide palette (blue/teal) */
+  --sg-bg:            #FFFFFF;
+  --classify-bg:      #F3E5F5;
+  --method-bg:        #E8F4F8;
+  --example-bg:       #FFF3E0;
+  --hint-bg:          #FFF8E1;
+  --gap-bg:           #E3F2FD;
+  --insight-bg:       #E8F5E9;
+  --error-bg:         #FFEBEE;
+
+  --classify-accent:  #8E24AA;
+  --method-accent:    #0277BD;
+  --example-accent:   #E65100;
+  --hint-accent:      #F57F17;
+  --gap-accent:       #1565C0;
+  --insight-accent:   #2E7D32;
+  --error-accent:     #C62828;
+
+  --answer-bg:        #F5F5F5;
+  --answer-border:    #9E9E9E;
+
+  /* Solutions Manual / Answer Sheet palette (cream/parchment) */
+  --sol-page-bg:      #FFF8F0;
+  --sol-stepbox:      #FAF0E6;
+  --sol-insight-text: #1B5E20;
+  --sol-insight-bg:   #E8F5E9;
+  --sol-error-text:   #B71C1C;
+  --sol-error-bg:     #FFEBEE;
+  --sol-verif-text:   #0277BD;
+  --sol-verif-bg:     #E1F5FE;
+
+  /* Shared */
+  --ink:       #1A1A1A;
+  --rule:      rgba(0,0,0,0.12);
+  --radius:    10px;
+  --box-pad:   1rem 1.15rem;
+  --measure:   72ch;
+  --font-body: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-ui:   system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ── Study Guide box components ───────────────────────────────────────────── */
+
+.sg-box {
+  background: var(--box-bg, #fff);
+  border: 1px solid var(--box-accent, var(--rule));
+  border-left: 4px solid var(--box-accent, var(--rule));
+  border-radius: var(--radius);
+  padding: var(--box-pad);
+  margin: 1rem 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+.sg-box__title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--box-accent);
+  margin: 0 0 0.6rem;
+}
+
+.sg-box ol,
+.sg-box ul { margin: 0.25rem 0 0.25rem 1.25rem; }
+.sg-box li { margin: 0.2rem 0; }
+
+.sg-box--classification { --box-bg: var(--classify-bg); --box-accent: var(--classify-accent); }
+.sg-box--method         { --box-bg: var(--method-bg);   --box-accent: var(--method-accent);   }
+.sg-box--example,
+.sg-box--proof          { --box-bg: var(--example-bg);  --box-accent: var(--example-accent);  }
+.sg-box--hint           { --box-bg: var(--hint-bg);     --box-accent: var(--hint-accent);     }
+.sg-box--insight        { --box-bg: var(--insight-bg);  --box-accent: var(--insight-accent);  }
+.sg-box--error          { --box-bg: var(--error-bg);    --box-accent: var(--error-accent);    }
+.sg-box--gap            { --box-bg: var(--gap-bg);      --box-accent: var(--gap-accent);      }
+
+/* Find Your Gap diagnostic answer box */
+.gap__diagnostic { margin: 0.75rem 0; }
+.gap__answer {
+  background: var(--answer-bg);
+  border: 1px solid var(--answer-border);
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+  margin-top: 0.35rem;
+  font-size: 0.9em;
+}
+.gap__answer::before {
+  content: "Answer";
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--answer-border);
+  margin-bottom: 0.15rem;
+}
+
+/* Common error strikethrough */
+.sg-strike {
+  text-decoration: line-through;
+  text-decoration-color: var(--error-accent);
+}
+
+/* Mapping table */
+.sg-map-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.9rem; }
+.sg-map-table th,
+.sg-map-table td { border: 1px solid var(--rule); padding: 0.4rem 0.6rem; text-align: left; }
+.sg-map-table th { font-family: var(--font-ui); background: var(--method-bg); font-size: 0.8rem; }
+
+/* Multi-part problems */
+.sg-parts { list-style: lower-alpha; margin-left: 1.5rem; }
+.sg-parts > li { margin: 0.4rem 0; }
+
+/* Study Guide page shell */
+.sg-page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  background: var(--sg-bg);
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+.sg-section-title {
+  color: var(--method-accent);
+  font-family: var(--font-ui);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 2.5rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--method-bg);
+}
+.sg-section-subtitle {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+/* Mermaid flowchart wrapper */
+.sg-mermaid {
+  overflow-x: auto;
+  padding: 1rem 0;
+  text-align: center;
+}
+.sg-mermaid svg { max-width: 100%; height: auto; }
+
+/* ── App-level styles ─────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-slate-50 text-brand-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 text-white font-semibold rounded-xl
+           shadow-sm hover:bg-brand-700 active:bg-brand-800 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-white text-brand-700 font-semibold rounded-xl
+           border border-brand-200 shadow-sm hover:bg-brand-50 active:bg-brand-100 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-slate-500 font-medium rounded-lg
+           hover:bg-slate-100 active:bg-slate-200 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200 shadow-card;
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white
+           text-brand-900 placeholder-slate-400 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-700 mb-1;
+  }
+
+  .section-heading {
+    @apply text-2xl font-bold text-brand-900 tracking-tight;
+  }
+}
+
+/* Subtle animated gradient for hero sections */
+.hero-gradient {
+  background: linear-gradient(135deg, #EFF6FF 0%, #E0F7FA 50%, #F0FDF4 100%);
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  animation: spin 0.75s linear infinite;
+}
+
+/* Page fade-in */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: fade-up 0.25s ease-out both;
+}
+
+/* Card hover lift */
+.card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Progress rail connector line */
+.stage-connector       { @apply absolute left-4 top-8 bottom-0 w-0.5 bg-slate-200; }
+.stage-connector--done { @apply bg-brand-500; }
+
+/* Pulse for active stage */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(21,101,192,0.4); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 6px rgba(21,101,192,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(21,101,192,0); }
+}
+.pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* ── Screen overrides for study guide (keeps print styles untouched) ────────── */
+@media screen {
+  /* Inter on screen — the print-optimised serif stays in @media print */
+  .sg-box,
+  .sg-page {
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Airier, card-like boxes on screen */
+  .sg-box {
+    padding: 1.1rem 1.35rem;
+    margin: 1.1rem 0;
+    border-left-width: 3px;
+    border-radius: 12px;
+    /* Soften the saturated pastel backgrounds a little */
+    background: color-mix(in srgb, var(--box-bg, #fff) 55%, white 45%);
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+  }
+
+  .sg-box__title {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.7rem;
+  }
+
+  .sg-section-title {
+    font-size: 1.2rem;
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-color: var(--rule);
+    padding-top: 1.35rem;
+    margin-top: 2.75rem;
+  }
+
+  .gap__answer {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+  }
+}
+
+/* Boxed final answer (replaces \boxed{} so it works even on prose answers) */
+.sg-final-answer {
+  display: inline-block;
+  border: 1.5px solid var(--method-accent, #1565C0);
+  border-radius: 7px;
+  padding: 0.12rem 0.6rem;
+  background: rgba(21, 101, 192, 0.05);
+}
+
+/* Graceful fallback when KaTeX can't parse an expression: show it readably
+   instead of a red error block. */
+.sg-math-raw {
+  font-family: 'KaTeX_Main', Georgia, 'Times New Roman', serif;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Interactive study-guide widgets ────────────────────────────────────────── */
+
+@keyframes sg-spin { to { transform: rotate(360deg); } }
+.sg-spin { animation: sg-spin 0.7s linear infinite; }
+
+@keyframes sg-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.sg-fade-in { animation: sg-fade-in 0.28s ease both; }
+
+@keyframes sg-pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Title bar with an action button on the right (worked example) */
+.sg-box__titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.sg-regen-btn,
+.sg-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--method-accent, #1565C0);
+  background: transparent;
+  color: var(--method-accent, #1565C0);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.sg-regen-btn:hover:not(:disabled),
+.sg-hint-btn:hover { background: rgba(21,101,192,0.08); }
+.sg-regen-btn:active:not(:disabled),
+.sg-hint-btn:active { transform: scale(0.97); }
+.sg-regen-btn:disabled { opacity: 0.6; cursor: default; }
+
+.sg-regen-fade { opacity: 0.4; transition: opacity 0.2s ease; }
+.sg-regen--flash { animation: sg-fade-in 0.5s ease; }
+.sg-regen-error { margin-top: 0.6rem; font-size: 0.82rem; color: #b91c1c; }
+
+/* Grading box */
+.sg-grade { margin-top: 0.25rem; }
+.sg-grade-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.sg-grade-input {
+  flex: 1;
+  min-width: 12rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 9px;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sg-grade-input:focus {
+  outline: none;
+  border-color: var(--method-accent, #1565C0);
+  box-shadow: 0 0 0 3px rgba(21,101,192,0.12);
+}
+.sg-grade-input:disabled { background: #f8fafc; }
+
+.sg-grade-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 9px;
+  border: none;
+  background: var(--method-accent, #1565C0);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+.sg-grade-check:hover:not(:disabled) { filter: brightness(1.08); }
+.sg-grade-check:active:not(:disabled) { transform: scale(0.97); }
+.sg-grade-check:disabled { opacity: 0.5; cursor: default; }
+.sg-grade-hint { margin-top: 0.4rem; font-size: 0.78rem; color: #94a3b8; }
+
+/* Verdict cards */
+.sg-verdict {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 11px;
+  animation: sg-fade-in 0.3s ease both;
+}
+.sg-verdict--correct   { background: #ecfdf5; border: 1px solid #a7f3d0; }
+.sg-verdict--incorrect { background: #fef2f2; border: 1px solid #fecaca; }
+
+.sg-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  color: #fff;
+  flex-shrink: 0;
+  animation: sg-pop 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.sg-mark--correct   { background: #10b981; box-shadow: 0 4px 12px rgba(16,185,129,0.35); }
+.sg-mark--incorrect { background: #ef4444; box-shadow: 0 4px 12px rgba(239,68,68,0.30); }
+
+.sg-verdict-title { font-family: var(--font-ui); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.1rem; }
+.sg-verdict--correct   .sg-verdict-title { color: #047857; }
+.sg-verdict--incorrect .sg-verdict-title { color: #b91c1c; }
+.sg-verdict-text { font-size: 0.88rem; color: #475569; line-height: 1.5; }
+
+.sg-verdict-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.sg-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #475569;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.sg-btn-ghost:hover { background: #f1f5f9; border-color: #94a3b8; }
+.sg-btn-ghost:active { transform: scale(0.97); }
+
+.sg-reveal {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 11px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  animation: sg-fade-in 0.3s ease both;
+}
+.sg-reveal-label {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #94a3b8;
+  margin-bottom: 0.2rem;
+}
+.sg-reveal-answer { font-size: 1.05em; }
+
+/* Reset button (sits in the Your Turn title bar) */
+.sg-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: #64748b;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.sg-reset-btn:hover { background: #f1f5f9; color: #334155; }
+.sg-reset-btn:active { transform: scale(0.96); }
+
+/* Flowchart */
+.sg-mermaid {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+.sg-mermaid svg { max-width: 100%; height: auto; }
+.sg-mermaid .node rect,
+.sg-mermaid .node polygon,
+.sg-mermaid .node circle,
+.sg-mermaid .node path {
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.10));
+}
+.sg-mermaid .edgePaths path { stroke-width: 1.6px; }
+.sg-mermaid .edgeLabel,
+.sg-mermaid .edgeLabel p {
+  background: #ffffff !important;
+  color: #475569;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0 0.25rem;
+  border-radius: 4px;
+}
+.sg-mermaid .node .label,
+.sg-mermaid .nodeLabel { font-weight: 500; }
+
+/* Answer sheet */
+.sg-answer-sheet { margin-top: 2.5rem; }
+.no-screen { display: none; }
+
+/* ── Print stylesheet ─────────────────────────────────────────────────────── */
+/* Students print the study guide page from the browser — this is the web
+   replacement for pdflatex compilation from site-templates.md */
+
+@media print {
+  nav, header, .no-print, .sg-sidebar { display: none !important; }
+  /* Interactive grading widgets don't belong in the PDF. */
+  .sg-grade, .sg-verdict, .sg-reveal { display: none !important; }
+  .sg-page { max-width: none; margin: 0; padding: 0.75in; }
+  .sg-box  { break-inside: avoid; }
+  .sg-section { break-after: page; }
+  a[href^="#"] { color: inherit; text-decoration: none; }
+  body { background: #fff; }
+
+  /* Answer sheet always prints, on its own final page. */
+  .no-screen { display: revert !important; }
+  .sg-answer-sheet { break-before: page; }
+}
